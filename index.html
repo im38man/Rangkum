@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangkum. | Dokumentasi Pembelajaran</title>
+    
+    <!-- Favicon -->
+    <link class="favicon-emblem" rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3221/3221586.png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Tabler Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+    
+    <style>
+        /* === Variabel Warna Tema Dark Luxury === */
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --bg-footer: #050505;
+            --gold-primary: #d4af37;
+            --gold-dim: #997a15;
+            --text-light: #f5f5f5;
+            --text-muted: #888888;
+            --border-color: #2a2a2a;
+            --nav-bg: rgba(10, 10, 10, 0.85);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            padding-top: 90px;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* === ELEGANT NAVBAR (DESKTOP) === */
+        .navbar-luxury {
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand-luxury {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--gold-primary) !important;
+            letter-spacing: 2px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-emblem {
+            fill: none;
+            stroke: var(--gold-primary);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.4s ease;
+        }
+
+        .navbar-brand-luxury:hover .logo-emblem {
+            transform: scale(1.1);
+        }
+
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .desktop-nav ul {
+            display: flex;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .nav-link-luxury {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link-luxury:hover, .nav-link-luxury.active {
+            color: var(--gold-primary);
+        }
+
+        .nav-link-luxury::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background-color: var(--gold-primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link-luxury:hover::after, .nav-link-luxury.active::after {
+            width: 100%;
+        }
+
+        /* === FITUR CUSTOM SEARCH BAR LUXURY === */
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            padding: 0.5rem 1rem 0.5rem 2.3rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            width: 180px;
+        }
+
+        .search-input::placeholder {
+            color: #555;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            background-color: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.15);
+            width: 240px; 
+        }
+
+        .search-icon-inside {
+            position: absolute;
+            left: 12px;
+            top: 50%; 
+            transform: translateY(-50%); 
+            color: var(--text-muted);
+            pointer-events: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .search-input:focus + .search-icon-inside {
+            color: var(--gold-primary);
+        }
+
+        /* Notifikasi Hasil Pencarian */
+        .search-alert-box {
+            background-color: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--gold-primary);
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .btn-clear-search {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-clear-search:hover {
+            background-color: var(--gold-primary);
+            color: var(--bg-dark);
+            border-color: var(--gold-primary);
+        }
+
+        .btn-gold-outline {
+            color: var(--gold-primary);
+            border: 1px solid var(--gold-primary);
+            background: transparent;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-gold-outline:hover {
+            background-color: var(--gold-primary);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .mobile-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--gold-primary);
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        /* === MOBILE SLIDE MENU (ANDROID STYLE) === */
+        .mobile-slide-menu {
+            position: fixed;
+            top: 0;
+            right: -100%; 
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-dark);
+            z-index: 2000; 
+            transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1); 
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .mobile-slide-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .close-menu-btn {
+            background: none;
+            border: none;
+            color: var(--gold-primary);
+            font-size: 2.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .mobile-link {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem; 
+            color: var(--text-light);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .mobile-slide-menu.active .mobile-link { opacity: 1; transform: translateY(0); }
+        .mobile-slide-menu.active .mobile-link:nth-child(1) { transition-delay: 0.1s; }
+        .mobile-slide-menu.active .mobile-link:nth-child(2) { transition-delay: 0.2s; }
+        .mobile-slide-menu.active .mobile-link:nth-child(3) { transition-delay: 0.3s; }
+        .mobile-slide-menu.active .mobile-link:nth-child(4) { transition-delay: 0.4s; }
+
+        .mobile-link:hover { color: var(--gold-primary); }
+
+        @media (min-width: 992px) {
+            .mobile-toggle-btn {
+                display: none !important;
+            }
+            .desktop-nav {
+                display: flex !important;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .desktop-nav {
+                display: none !important;
+            }
+            .mobile-toggle-btn {
+                display: block !important;
+            }
+        }
+
+        /* === HEADER BANNER === */
+        header { text-align: center; padding: 3rem 2rem 2rem; width: 100%; }
+        header h1 { color: var(--gold-primary); font-size: 3.5rem; letter-spacing: 2px; margin-bottom: 0.5rem; }
+        header p { color: var(--text-muted); font-weight: 300; letter-spacing: 1px; font-size: 1.2rem; }
+        header::after { content: ''; display: block; width: 60px; height: 2px; background-color: var(--gold-primary); margin: 1.5rem auto 0; }
+
+        /* === CARD STYLING === */
+        .card { background-color: var(--bg-card); border: 1px solid var(--border-color); transition: all 0.4s ease; border-radius: 8px; animation: fadeIn 0.5s ease; }
+        .card:hover { transform: translateY(-5px); border-color: var(--gold-dim); box-shadow: 0 10px 30px rgba(212, 175, 55, 0.05); }
+        .card-img-top { height: 220px; object-fit: cover; filter: grayscale(50%) brightness(0.7); transition: all 0.5s ease; }
+        .card:hover .card-img-top { filter: grayscale(0%) brightness(1); }
+        .mb-9 { margin-bottom: 20px !important; }
+        .me-9 { margin-right: 20px !important; }
+        .ms-9 { margin-left: 20px !important; }
+        .mb-n9 { margin-bottom: -20px !important; z-index: 2; }
+        .rounded-circle { border: 2px solid var(--bg-card); background-color: var(--bg-card); }
+        .card:hover .rounded-circle { border-color: var(--gold-primary); }
+        .link-primary { color: var(--text-light) !important; text-decoration: none; transition: color 0.3s ease; }
+        .link-primary:hover { color: var(--gold-primary) !important; }
+        .badge.text-bg-light { background-color: rgba(212, 175, 55, 0.1) !important; color: var(--gold-primary) !important; border: 1px solid var(--gold-dim); }
+        .text-dark { color: var(--text-muted) !important; }
+        i.text-dark { color: var(--gold-primary) !important; }
+
+        /* === PAGINATION === */
+        .pagination-container { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 3rem 0 4rem; }
+        .page-btn { background: transparent; color: var(--text-muted); border: 1px solid var(--border-color); padding: 8px 16px; cursor: pointer; font-size: 0.9rem; transition: all 0.3s ease; border-radius: 4px; }
+        .page-btn:hover { color: var(--gold-primary); border-color: var(--gold-primary); }
+        .page-btn.active { background-color: var(--gold-primary); color: var(--bg-dark); border-color: var(--gold-primary); font-weight: 600; }
+        .page-btn:disabled { opacity: 0.3; cursor: not-allowed; border-color: var(--border-color); }
+
+        /* === FOOTER BISNIS === */
+        .footer-luxury { background-color: var(--bg-footer); border-top: 1px solid var(--border-color); padding-top: 4rem; padding-bottom: 1rem; margin-top: auto; }
+        .footer-brand { color: var(--gold-primary); font-size: 2rem; margin-bottom: 1rem; }
+        .footer-desc { font-size: 0.9rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 2rem; }
+        .footer-title { color: var(--text-light); font-size: 1.1rem; font-family: 'Montserrat', sans-serif; margin-bottom: 1.2rem; font-weight: 600; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; transition: color 0.3s ease; display: block; margin-bottom: 0.8rem; font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--gold-primary); }
+        .footer-contact { font-size: 0.9rem; line-height: 2; color: var(--text-muted); }
+        .footer-contact i { color: var(--gold-primary); margin-right: 10px; font-size: 1.1rem; }
+        .footer-socials a { display: inline-flex; align-items: center; justify-content: center; width: 35px; height: 35px; border: 1px solid var(--border-color); border-radius: 50%; margin-right: 10px; color: var(--text-muted); font-size: 1.1rem; transition: all 0.3s ease; text-decoration: none; }
+        .footer-socials a:hover { color: var(--bg-dark); background-color: var(--gold-primary); border-color: var(--gold-primary); }
+        .footer-copyright { font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 1.5rem; margin-top: 2rem; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <!-- === ELEGANT FIXED NAVBAR === -->
+    <nav class="navbar-luxury">
+        <div class="container d-flex justify-content-between align-items-center">
+            
+            <!-- Logo Brand -->
+            <a class="navbar-brand-luxury" href="index.html">
+                <svg class="logo-emblem" width="28" height="28" viewBox="0 0 24 24">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                </svg>
+                Rangkum.
+            </a>
+            
+            <!-- Menu & Search Desktop -->
+            <div class="desktop-nav">
+                <ul>
+                    <li><a class="nav-link-luxury active" href="#">Beranda</a></li>
+                    <li><a class="nav-link-luxury" href="#">Rangkuman</a></li>
+                    <li><a class="nav-link-luxury" href="#">Modul</a></li>
+                </ul>
+
+                <!-- Form Search Desktop -->
+                <form action="" method="GET" target="_blank" class="search-container">
+                    <input type="text" name="search" class="search-input" placeholder="Cari rangkuman...">
+                    <i class="ti ti-search search-icon-inside"></i>
+                </form>
+
+                <a href="#" class="btn-gold-outline">Login Arsip</a>
+            </div>
+
+            <!-- Tombol Hamburger Mobile -->
+            <button class="mobile-toggle-btn" id="openMenuBtn">
+                <i class="ti ti-menu-deep"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- === FULL SCREEN SLIDE MENU + SEARCH MOBILE === -->
+    <div class="mobile-slide-menu" id="mobileSlideMenu">
+        <div class="mobile-menu-header">
+            <a class="navbar-brand-luxury" href="index.html">
+                <svg class="logo-emblem" width="28" height="28" viewBox="0 0 24 24">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                </svg>
+                Rangkum.
+            </a>
+            <button class="close-menu-btn" id="closeMenuBtn"><i class="ti ti-x"></i></button>
+        </div>
+        
+        <!-- PERBAIKAN: Form Search di Mobile (Bungkus div untuk melokalisir class padding px-3) -->
+        <div class="w-100 mb-4 px-3">
+            <form action="" method="GET" target="_blank" class="search-container w-100">
+                <input type="text" name="search" class="search-input w-100" placeholder="Cari materi...">
+                <i class="ti ti-search search-icon-inside"></i>
+            </form>
+        </div>
+
+        <div class="mobile-menu-body">
+            <a href="#" class="mobile-link">Beranda</a>
+            <a href="#" class="mobile-link">Rangkuman</a>
+            <a href="#" class="mobile-link">Modul</a>
+            <a href="#" class="btn-gold-outline mt-4" style="font-size: 1rem; padding: 1rem 3rem;">Login Arsip</a>
+        </div>
+    </div>
+
+    <!-- Header Banner -->
+    <header>
+        <h1>Rangkum.</h1>
+        <p>Dokumentasi & Arsip Pembelajaran Eksklusif</p>
+    </header>
+
+    <!-- Main Content Cards -->
+    <div class="container mb-5 flex-grow-1">
+        
+        <!-- Wadah Notifikasi Hasil Filter Pencarian -->
+        <div id="searchAlertContainer"></div>
+
+        <div class="row gy-4" id="cardContainer">
+            <!-- Cards otomatis di-generate via JS -->
+        </div>
+
+        <div class="pagination-container" id="paginationContainer">
+            <!-- Tombol halaman -->
+        </div>
+    </div>
+
+    <!-- === FOOTER BISNIS === -->
+    <footer class="footer-luxury">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h3 class="footer-brand">Rangkum.</h3>
+                    <p class="footer-desc">Menyimpan jejak akal dan merangkum perjalanan ilmu. Platform dokumentasi pembelajaran premium bagi anggota komunitas yang fokus pada pertumbuhan.</p>
+                    <div class="footer-socials">
+                        <a href="#"><i class="ti ti-brand-instagram"></i></a>
+                        <a href="#"><i class="ti ti-brand-linkedin"></i></a>
+                        <a href="#"><i class="ti ti-brand-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 offset-lg-1">
+                    <h4 class="footer-title">Jelajahi</h4>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">Semua Rangkuman</a></li>
+                        <li><a href="#">Jadwal Kelas</a></li>
+                        <li><a href="#">Tugas & Project</a></li>
+                        <li><a href="#">Diskusi Forum</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h4 class="footer-title">Bantuan</h4>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">Cara Bergabung</a></li>
+                        <li><a href="#">Panduan Akses</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="footer-title">Hubungi Kami</h4>
+                    <div class="footer-contact">
+                        <i class="ti ti-mail"></i> hello@rangkum.id <br>
+                        <i class="ti ti-map-pin"></i> Bandung, Jawa Barat <br>
+                        <i class="ti ti-phone"></i> +62 812-3456-7890
+                    </div>
+                </div>
+            </div>
+            <div class="row text-center">
+                <div class="col-12">
+                    <p class="footer-copyright">&copy; 2026 Rangkum. Seluruh hak cipta dilindungi.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // === CONTROLLER MENU SLIDE ANDROID ===
+        const openMenuBtn = document.getElementById('openMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileSlideMenu');
+
+        openMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+
+        // === DATA DUMMY ===
+        const articleData = [
+            {
+                coverImg: "https://images.unsplash.com/photo-1572021335469-31706a17aaef?w=500&q=80",
+                readTime: "6 min Read",
+                authorImg: "https://i.pravatar.cc/150?img=68",
+                authorName: "Marcus Thorne",
+                category: "SEO & Content",
+                title: "Panduan Lengkap SEO On-Page untuk Pemula & Kelas Menengah",
+                views: "4,500",
+                comments: "28",
+                date: "Sun, Jul 12",
+                link: "content.html"
+            },
+            {
+                coverImg: "https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=500&q=80",
+                readTime: "5 min Read",
+                authorImg: "https://i.pravatar.cc/150?img=11",
+                authorName: "Alexander Wright",
+                category: "UI/UX Design",
+                title: "Fundamental Wireframing & Prototyping di Figma",
+                views: "1,240",
+                comments: "15",
+                date: "Mon, Jul 6",
+                link: "content.html"
+            },
+            {
+                coverImg: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&q=80",
+                readTime: "8 min Read",
+                authorImg: "https://i.pravatar.cc/150?img=5",
+                authorName: "Isabella Swan",
+                category: "Data Science",
+                title: "Pengantar Machine Learning dengan Python",
+                views: "890",
+                comments: "22",
+                date: "Tue, Jul 7",
+                link: "content.html"
+            },
+            {
+                coverImg: "img/digitarmarketing08-18july2026.jpg",
+                readTime: "08-18 Juli 2026",
+                authorImg: "img/user.png",
+                authorName: "Takimoto Ivar",
+                category: "Marketing",
+                title: "Pelatihan Digital Marketing",
+                views: "-",
+                comments: "-",
+                date: "Sabtu, Jul 18",
+                link: "digital-marketing-08-18-july-2026.html"
+            },
+            {
+                coverImg: "https://images.unsplash.com/photo-1475721025505-c31bc69c3059?w=500&q=80",
+                readTime: "6 min Read",
+                authorImg: "https://i.pravatar.cc/150?img=9",
+                authorName: "Victoria Chen",
+                category: "Soft Skill",
+                title: "Masterclass: Seni Public Speaking & Presentasi",
+                views: "1,530",
+                comments: "18",
+                date: "Thu, Jul 9",
+                link: "content.html"
+            },
+            {
+                coverImg: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&q=80",
+                readTime: "10 min Read",
+                authorImg: "https://i.pravatar.cc/150?img=59",
+                authorName: "Richard Sterling",
+                category: "Backend",
+                title: "Membangun Arsitektur Microservices (Node.js)",
+                views: "3,100",
+                comments: "42",
+                date: "Fri, Jul 10",
+                link: "content.html"
+            }
+        ];
+
+        // === ENGINE LOGIC FILTRASI & SEARCH PARAMETER ===
+        const urlParams = new URLSearchParams(window.location.search);
+        const searchQuery = urlParams.get('search');
+
+        let filteredData = [...articleData];
+
+        if (searchQuery) {
+            const query = searchQuery.toLowerCase().trim();
+            filteredData = articleData.filter(item => 
+                item.title.toLowerCase().includes(query) || 
+                item.category.toLowerCase().includes(query) ||
+                item.authorName.toLowerCase().includes(query)
+            );
+
+            const alertContainer = document.getElementById('searchAlertContainer');
+            alertContainer.innerHTML = `
+                <div class="search-alert-box">
+                    <span><i class="ti ti-search me-2"></i>Hasil pencarian untuk: <strong>"${searchQuery}"</strong> (${filteredData.length} materi ditemukan)</span>
+                    <a href="index.html" class="btn-clear-search"><i class="ti ti-x me-1"></i>Reset</a>
+                </div>
+            `;
+        }
+
+        // === CONFIG PAGINATION DENGAN DATA TERFILTER ===
+        const itemsPerPage = 3; 
+        let currentPage = 1;
+
+        const cardContainer = document.getElementById('cardContainer');
+        const paginationContainer = document.getElementById('paginationContainer');
+
+        function displayCards(page) {
+            cardContainer.innerHTML = ''; 
+            
+            if (filteredData.length === 0) {
+                cardContainer.innerHTML = `<div class="col-12 text-center my-5 text-muted"><i class="ti ti-mood-empty fs-1 d-block mb-3 text-gold"></i>Maaf, materi tidak ditemukan.</div>`;
+                return;
+            }
+
+            const start = (page - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedItems = filteredData.slice(start, end);
+
+            paginatedItems.forEach(item => {
+                const cardHTML = `
+                    <div class="col-lg-4 col-md-6">
+                      <a href="${item.link}" class="text-decoration-none">
+                      <div class="card overflow-hidden hover-img h-100">
+                        <div class="position-relative">
+                          <img src="${item.coverImg}" class="card-img-top w-100" alt="cover-img">
+                          <span class="badge text-bg-light text-dark fs-6 lh-sm mb-9 me-9 py-1 px-2 fw-semibold position-absolute bottom-0 end-0">${item.readTime}</span>
+                          <img src="${item.authorImg}" alt="author-img" class="img-fluid rounded-circle position-absolute bottom-0 start-0 mb-n9 ms-9" width="45" height="45" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="${item.authorName}">
+                        </div>
+                        <div class="card-body p-4 mt-2">
+                          <span class="badge text-bg-light fs-6 py-1 px-2 lh-sm mt-2">${item.category}</span>
+                          <h5 class="d-block my-4 fs-5 text-dark fw-semibold link-primary">${item.title}</h5>
+                          <div class="d-flex align-items-center gap-4">
+                            <div class="d-flex align-items-center gap-2 text-dark">
+                              <i class="ti ti-eye text-dark fs-5"></i>${item.views}
+                            </div>
+                            <div class="d-flex align-items-center gap-2 text-dark">
+                              <i class="ti ti-message-2 text-dark fs-5"></i>${item.comments}
+                            </div>
+                            <div class="d-flex align-items-center text-dark ms-auto">
+                              <i class="ti ti-point text-dark"></i>${item.date}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      </a>
+                    </div>
+                `;
+                cardContainer.insertAdjacentHTML('beforeend', cardHTML);
+            });
+
+            const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+            const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+        }
+
+        function displayPagination() {
+            paginationContainer.innerHTML = ''; 
+            const pageCount = Math.ceil(filteredData.length / itemsPerPage);
+
+            if (pageCount <= 1) return; 
+
+            const prevBtn = document.createElement('button');
+            prevBtn.classList.add('page-btn');
+            prevBtn.innerText = '❮ Prev';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.addEventListener('click', () => {
+                currentPage--;
+                updateView();
+            });
+            paginationContainer.appendChild(prevBtn);
+
+            for (let i = 1; i <= pageCount; i++) {
+                const btn = document.createElement('button');
+                btn.classList.add('page-btn');
+                if (i === currentPage) btn.classList.add('active');
+                btn.innerText = i;
+                
+                btn.addEventListener('click', () => {
+                    currentPage = i;
+                    updateView();
+                });
+                paginationContainer.appendChild(btn);
+            }
+
+            const nextBtn = document.createElement('button');
+            nextBtn.classList.add('page-btn');
+            nextBtn.innerText = 'Next ❯';
+            nextBtn.disabled = currentPage === pageCount;
+            nextBtn.addEventListener('click', () => {
+                currentPage++;
+                updateView();
+            });
+            paginationContainer.appendChild(nextBtn);
+        }
+
+        function updateView() {
+            displayCards(currentPage);
+            displayPagination();
+        }
+
+        updateView();
+    </script>
+</body>
+</html>
